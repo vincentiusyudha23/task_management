@@ -16,6 +16,7 @@ return new class extends Migration
             $table->foreignId('project_id')->constrained('projects')->cascadeOnDelete();
             $table->string('task_name');
             $table->integer('priority');
+            $table->integer('index_task')->nullable();
             $table->timestamps();
         });
     }

@@ -12,7 +12,7 @@ class Task extends Model
     use HasFactory;
 
     protected $table = 'tasks';
-    protected $fillable = ['project_id', 'task_name', 'priority'];
+    protected $fillable = ['project_id', 'task_name', 'priority', 'index_task'];
 
     public function project(): BelongsTo
     {

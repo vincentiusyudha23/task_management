@@ -37,7 +37,7 @@
                                     </div>
                                     <div>
                                         <button type="button" x-on:click="showEditProject(project)" class="btn-subtle theme-primary fw-semibold">Edit</button>
-                                        <button class="btn-subtle theme-danger fw-semibold">Delete</button>
+                                        <button type="button" x-on:click="deletedTask(project.id)" class="btn-subtle theme-danger fw-semibold">Delete</button>
                                     </div>
                                 </div>
                             </div>
@@ -228,6 +228,25 @@
                         console.error(error);
                     } finally {
                         this.loadingUpdate = false;
+                    }
+                },
+                async deletedTask(id){
+                    if(!confirm('Are you sure you want to delete this project?')) return;
+
+                    try {
+                        const response = await fetch(`{{ url('/projects_deleted') }}/${id}`, {
+                            method: 'DELETE',
+                            'Accept': 'application/json',
+                            'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                        });
+
+                        const data = await response.json();
+
+                        if(response.ok && data.success){
+                            this.projects = this.projects.filter(project => project.id != id);
+                        }
+                    } catch (err){
+
                     }
                 },
                 init() {
