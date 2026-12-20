@@ -24,4 +24,6 @@ Route::middleware(['auth'])->group(function () {
     Route::put('/tasks/{tasks}', [UserController::class, 'tasks_update'])->name('tasks.update');
     Route::post('/task_update_index', [UserController::class, 'update_index_task'])->name('tasks.update_index');
     Route::delete('/task_deleted/{tasks}', [UserController::class, 'delete_task'])->name('tasks.delete');
+
+    Route::post('/logout', [App\Http\Controllers\AuthController::class, 'logout'])->name('logout');
 });
