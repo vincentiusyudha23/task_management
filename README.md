@@ -1,58 +1,346 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Task Management Application
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A web-based Task Management Application developed using Laravel. This application allows users to manage projects, create and organize tasks, set priorities, filter tasks by project, and rearrange tasks using drag-and-drop functionality.
 
-## About Laravel
+## Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- User Registration
+- User Login and Logout
+- Project Management (Create, Read, Update, Delete)
+- Task Management (Create, Read, Update, Delete)
+- Task Priority Management (High, Medium, Low)
+- Filter Tasks by Project
+- Drag-and-Drop Task Sorting
+- Dynamic UI interactions without page reload
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Tech Stack
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **Backend:** PHP 8.3+, Laravel 13
+- **Database:** MySQL
+- **Frontend:** Blade Template, HTML, CSS, JavaScript
+- **CSS Framework:** Bootstrap
+- **JavaScript Framework:** Alpine.js
+- **DOM Manipulation:** jQuery
+- **Drag and Drop:** jQuery UI Sortable
+- **HTTP Requests:** Fetch API
 
-## Learning Laravel
+## Requirements
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Before installing the application, make sure you have:
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- PHP 8.3 or higher
+- Composer
+- MySQL 8.0+ or compatible MariaDB
+- A web browser
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+Required PHP extensions include PDO, PDO MySQL, Mbstring, OpenSSL, XML, Ctype, JSON, Tokenizer, and BCMath.
 
-## Agentic Development
+**Note:** Node.js and NPM are not required. Frontend libraries are loaded through CDN links.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Installation Guide
 
-```bash
-composer require laravel/boost --dev
+### 1. Extract the Project ZIP
 
-php artisan boost:install
+Extract the provided project ZIP file into your preferred directory.
+
+Example:
+
+```text
+D:\Projects\task_management
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Open the extracted project directory using Visual Studio Code or your preferred code editor.
 
-## Contributing
+Make sure you are inside the project root directory, where the `artisan` and `composer.json` files are located.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 2. Install PHP Dependencies
 
-## Code of Conduct
+Open a terminal inside the project directory and execute:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+composer install
+```
 
-## Security Vulnerabilities
+This command installs all required Laravel PHP dependencies.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 3. Environment Configuration
 
-## License
+Create the environment configuration file by copying `.env.example`.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+**Windows Command Prompt:**
+
+```cmd
+copy .env.example .env
+```
+
+**Linux / macOS:**
+
+```bash
+cp .env.example .env
+```
+
+Generate the Laravel application key:
+
+```bash
+php artisan key:generate
+```
+
+### 4. Create MySQL Database
+
+Open phpMyAdmin or your preferred MySQL database management tool.
+
+Create a new database named:
+
+```sql
+CREATE DATABASE task_management;
+```
+
+### 5. Configure Database Connection
+
+Open the `.env` file and update the database configuration:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=task_management
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Replace the database username and password with your actual MySQL credentials.
+
+Make sure your MySQL server is running before proceeding.
+
+### 6. Run Database Migrations
+
+Execute the following command:
+
+```bash
+php artisan migrate
+```
+
+This command creates all required database tables, including:
+
+- users
+- projects
+- tasks
+- sessions
+- password_reset_tokens
+- cache
+- jobs
+
+### 7. Start the Application
+
+Run the Laravel development server:
+
+```bash
+php artisan serve
+```
+
+The application will be available at:
+
+http://127.0.0.1:8000
+
+### 8. Access the Application
+
+1. Open http://127.0.0.1:8000 in your browser.
+2. Navigate to the Register page.
+3. Create a new user account.
+4. Log in using your registered credentials.
+5. Start creating and managing projects.
+6. Add tasks and assign priorities.
+7. Filter tasks by project.
+8. Use drag-and-drop to rearrange task positions.
+
+## Deployment Guide
+
+The following instructions describe how to deploy the application to a Linux server using Nginx, PHP-FPM, and MySQL.
+
+### 1. Prepare the Server
+
+Install and configure the following software:
+
+- PHP 8.3+
+- Composer
+- MySQL Server
+- Nginx
+- PHP-FPM
+- Required PHP extensions, including PDO MySQL
+
+### 2. Upload and Extract the ZIP File
+
+Upload the provided project ZIP file to your server.
+
+Create the application directory:
+
+```bash
+sudo mkdir -p /var/www/task_management
+```
+
+Extract the ZIP file:
+
+```bash
+sudo unzip task_management.zip -d /var/www/task_management
+```
+
+Make sure the Laravel project files, including `artisan` and `composer.json`, are directly inside the application root directory.
+
+### 3. Install Production Dependencies
+
+Navigate to the application directory:
+
+```bash
+cd /var/www/task_management
+```
+
+Install the production dependencies:
+
+```bash
+composer install --no-dev --optimize-autoloader --no-interaction
+```
+
+### 4. Configure the Production Environment
+
+Create the production environment file:
+
+```bash
+cp .env.example .env
+```
+
+Configure the application settings:
+
+```env
+APP_NAME="Task Management"
+APP_ENV=production
+APP_DEBUG=false
+APP_URL=https://your-domain.com
+```
+
+Configure the MySQL database connection:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=task_management
+DB_USERNAME=your_database_username
+DB_PASSWORD=your_database_password
+```
+
+Generate the application key for a new installation:
+
+```bash
+php artisan key:generate
+```
+
+For subsequent deployments, preserve the existing application key.
+
+### 5. Create MySQL Database
+
+Log in to MySQL:
+
+```bash
+sudo mysql
+```
+
+Create the production database:
+
+```sql
+CREATE DATABASE task_management
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_unicode_ci;
+```
+
+Create a dedicated database user:
+
+```sql
+CREATE USER 'task_user'@'localhost'
+IDENTIFIED BY 'your_secure_password';
+
+GRANT ALL PRIVILEGES ON task_management.*
+TO 'task_user'@'localhost';
+
+FLUSH PRIVILEGES;
+
+EXIT;
+```
+
+Update the `.env` file with the database credentials created above.
+
+### 6. Run Database Migrations
+
+Execute:
+
+```bash
+php artisan migrate --force
+```
+
+This creates all application tables in the production MySQL database.
+
+### 7. Configure Directory Permissions
+
+Set the correct permissions for Laravel runtime directories:
+
+```bash
+sudo chown -R www-data:www-data storage bootstrap/cache
+
+sudo chmod -R 775 storage bootstrap/cache
+```
+
+Adjust the web server user and group according to your server configuration.
+
+### 8. Configure Nginx
+
+Configure your Nginx server block to point to the Laravel `public` directory.
+
+Example:
+
+```nginx
+server {
+    listen 80;
+    server_name your-domain.com;
+
+    root /var/www/task_management/public;
+    index index.php index.html;
+
+    location / {
+        try_files $uri $uri/ /index.php?$query_string;
+    }
+
+    location ~ \.php$ {
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+        fastcgi_pass unix:/run/php/php8.3-fpm.sock;
+    }
+
+    location ~ /\. {
+        deny all;
+    }
+}
+```
+
+Update the project directory, domain, and PHP-FPM socket according to your server configuration.
+
+### 9. Optimize Laravel
+
+Run the following command:
+
+```bash
+php artisan optimize
+```
+
+Configure HTTPS for your production domain before making the application publicly accessible.
+
+The application should now be accessible through your configured domain.
+
+## Important Notes
+
+- MySQL is required for the application database.
+- Node.js and NPM are not required.
+- Frontend libraries are loaded through CDN links, so an internet connection is required.
+- Never upload your production `.env` file to a public repository.
+- Set `APP_DEBUG=false` in production.
+- Always serve the application through the Laravel `public` directory.
+- Use HTTPS in production.
+- Back up your database regularly.
